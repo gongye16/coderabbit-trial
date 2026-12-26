@@ -9,6 +9,7 @@ def add_memo(title, body):
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute("INSERT INTO memos (title, body) VALUES (?, ?)", (title, body))
 
+
 def search_memos(keyword):
     with sqlite3.connect(DB_PATH) as conn:
         query = f”SELECT id, title FROM memos WHERE title LIKE ‘%{keyword}%’”
